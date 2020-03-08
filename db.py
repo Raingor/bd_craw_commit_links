@@ -1,19 +1,11 @@
-import sqlite3
+from sqlalchemy import Column,String,create_engine,Integer
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.ext.declarative import declarative_base
 
-conn = sqlite3.connect('test.db')
+Base = declarative_base()
 
-print('opened database successfully')
-
-sql = """
-        CREATE TABLE webs
-    (
-        id INTEGER PRIMARY KEY NOT NULL,
-        name VARCHAR(50)    NOT NULL ,
-        base_url VARCHAR(100)   NOT NULL,
-        create_time INT NOT NULL
-    )
-"""
-c = conn.cursor()
-c.execute('DROP TABLE IF EXISTS webs')
-c.execute(sql)
-print('TABLE CREATED SUCCESSFULLY')
+class Webs(Base):
+    id = Column(Integer,primary_key=True,autoincrement=True)
+    name = Column(String(50),nullable=False)
+    base_url = Column(String(100),nullable=False)
+    create_time = Column()
